@@ -175,3 +175,55 @@
  #projects .study-line i{border-bottom:4px solid #555}
  #projects .study-line:nth-child(even) i{border-color:#999}
 }
+
+/* Career evidence, professional direction and personal reflection */
+#job-ads,.internship{scroll-margin-top:26px}
+.ad-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-block:21px 5px}
+.ad-link,.ad-backup{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:.94rem;line-height:1.35;font-weight:700}
+.ad-link{background:#d7c5ff;color:#17122e;border-radius:24px;padding:12px 18px;text-align:center;max-width:100%}
+.ad-link:hover{background:#eee4ff}
+.ad-backup{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.ad-link .icon,.ad-backup .icon{width:1em;height:1em}
+.internship{border:1px solid var(--line);border-radius:22px;padding:clamp(21px,3vw,40px);margin-top:34px;background:linear-gradient(115deg,#b394ff14,#a3f7e907);display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px 42px}
+.internship .eyeline,.lab-title .eyeline{color:var(--gold)}
+.internship h3{margin:8px 0 12px;font-size:1.45rem}
+.internship p{max-width:76ch}
+.internship .ad-link{justify-self:start}
+#careers .career h3{overflow-wrap:break-word}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,74px);max-width:1120px}
+.choice p+p{margin:0}
+.lab-title{margin:38px 0 24px;border-top:1px solid var(--line);padding-top:30px}
+.lab-title h3{font:400 clamp(1.85rem,2.6vw,2.55rem)/1.18 var(--serif);margin:8px 0 11px}
+.lab-title p{max-width:79ch}
+#reflection{align-items:start;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(44px,6vw,96px)}
+.reflection-intro h2{margin-bottom:26px}
+.reflection-photo{display:block;position:relative;width:100%;aspect-ratio:1.38;overflow:hidden;border-radius:20px;background:var(--surface);cursor:zoom-in}
+.reflection-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.reflection-photo span{position:absolute;top:15px;right:15px;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;color:white;background:#090a1dc9;border:1px solid #ffffff6b}
+.reflection-photo:hover span{background:var(--accent);color:var(--bg)}
+.reflection-intro figcaption{color:var(--body);font-size:.92rem;line-height:1.5;margin-top:12px}
+.reflection-question{color:var(--gold);font:italic 400 clamp(1.38rem,1.95vw,1.92rem)/1.35 var(--serif);letter-spacing:-.022em;margin-top:28px;max-width:24ch}
+.journal h3{font-size:1.11rem;color:var(--accent);margin:24px 0 6px;line-height:1.35}
+.journal .month{margin-top:12px}
+#reflection .journal .commitment{padding-left:19px}
+@media(min-width:961px) and (min-height:750px){.reflection-intro{position:sticky;top:calc(var(--header) + 22px)}}
+@media(max-width:960px){.internship{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:760px){
+ #reflection,.choice{grid-template-columns:minmax(0,1fr);gap:22px}
+ #reflection figure{max-width:430px}
+ .reflection-photo{aspect-ratio:1.5}
+ .reflection-question{margin-top:20px;max-width:30ch}
+ .lab-title{margin-top:28px;padding-top:20px}
+ .internship .ad-link,.ad-actions .ad-link{font-size:.88rem;padding:11px 15px}
+ .ad-actions{margin-top:16px}
+ .internship .eyeline{font-size:.71rem;letter-spacing:.10em}
+}
+@media print{
+ .ad-actions,.internship .ad-link,.reflection-photo span{display:none}
+ .internship,.choice,.reflection-intro{display:block;position:static;background:none;padding:0;border:none;margin:8pt 0}
+ #reflection{break-before:page}
+ #reflection .journal h3{break-after:avoid}
+ #reflection .reflection-photo{width:185pt;height:118pt;border-radius:5pt}
+ #reflection .reflection-question{font-size:14pt!important;max-width:none}
+ .lab-title{padding:8pt 0;margin:8pt 0}
+}
