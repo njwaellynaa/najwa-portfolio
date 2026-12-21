@@ -6,6 +6,7 @@
 <title>Najwa Ellyna · Secure Software Development</title>
 <meta name="description" content="Najwa Ellyna’s CSA30203 e-portfolio at UniSZA. Explore three careers and try a campus court booking example to see how a secure API should handle access.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="academic.css">
 <link rel="preload" as="image" href="assets/najwa.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f5cf95' d='M23 2A18 18 0 1 0 38 25 15 15 0 1 1 23 2Z M29 4L31 10 37 12 31 14 29 20 27 14 21 12 27 10Z'/%3E%3C/svg%3E">
 </head><body><svg xmlns="http://www.w3.org/2000/svg" height="0" width="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
@@ -32,7 +33,7 @@
 <a class="skip" href="#about">Skip to content</a>
 <header><div class="reading" aria-hidden="true"></div><div class="wrap nav">
 <a class="brand" href="#home" aria-label="Najwa, home"><svg class="icon i-logo" aria-hidden="true" focusable="false"><use href="#ico-logo"></use></svg>Najwa</a>
-<nav id="menu" aria-label="Portfolio"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#project">Project</a><a href="#careers">Careers</a><a href="#security">Security Lab</a><a href="#plan">Roadmap</a><a href="#evidence">Gallery</a></nav>
+<nav id="menu" aria-label="Portfolio"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#project">Projects</a><a href="#careers">Careers</a><a href="#security">Security Lab</a><a href="#plan">Roadmap</a><a href="#evidence">Gallery</a></nav>
 <button id="guide" class="guide"><svg class="icon i-grid" aria-hidden="true" focusable="false"><use href="#ico-grid"></use></svg> <span>Rubric guide</span></button>
 <a class="btn small" id="cv" aria-label="Download résumé" href="assets/Najwa-Ellyna-Resume.pdf" download><svg class="icon i-download" aria-hidden="true" focusable="false"><use href="#ico-download"></use></svg> <span>Résumé</span></a>
 <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open navigation"><svg class="icon i-menu" aria-hidden="true" focusable="false"><use href="#ico-menu"></use></svg></button>
@@ -72,6 +73,8 @@
 <span class="tile-copy"><small>iRISE 2026</small><strong>Gold medal</strong><span>Watch the project pitch <svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></span></span></a></div>
 </div></section>
 <section id="project" class="section wrap">
+<div class="acad-jump"><span>Academic projects</span><a href="#irise">Campus Sports Buddy</a><a href="#laundrymate">LaundryMate <svg class="icon i-down" aria-hidden="true" focusable="false"><use href="#ico-down"></use></svg></a></div>
+<div id="irise"></div>
 <div class="kicker"><svg class="icon i-star" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg> Featured project · iRISE 2026</div>
 <h2>Campus Sports Buddy<br><em>&amp; Challenge App.</em></h2>
 <div class="feature">
@@ -92,6 +95,71 @@
 <div class="actions"><button class="btn solid small" id="slides"><svg class="icon i-deck" aria-hidden="true" focusable="false"><use href="#ico-deck"></use></svg> View 13 slides</button><a href="assets/irise-slides.pdf" class="simple" target="_blank" rel="noopener">Open PDF <svg class="icon i-link" aria-hidden="true" focusable="false"><use href="#ico-link"></use></svg></a></div>
 </div></div>
 <div class="bridge"><div><svg class="icon i-shield" aria-hidden="true" focusable="false"><use href="#ico-shield"></use></svg></div><p><b>What I’d test next</b><br>Slide 5 shows booking and wellness inputs in the same design. A cancellation needs to verify who owns the slot. Why should it ever read a student’s wellness score?</p><a class="simple" href="#security">Test the rule <svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></div>
+</section>
+
+<section id="laundrymate" aria-labelledby="lm-heading" class="section wrap">
+  <div class="kicker"><svg class="icon i-star" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg> Academic project <i></i> Web application</div>
+  <div class="lm-title">
+    <h2 id="lm-heading">Laundry<em>Mate</em></h2>
+    <ul class="lm-stack" aria-label="Development tools"><li>PHP</li><li>SQL</li><li>XAMPP</li><li>VS Code</li></ul>
+  </div>
+  <p class="lm-intro">A customer wants to know when the laundry will arrive. A staff member needs to know which job is next. For my LaundryMate project, I used PHP and SQL to bring both sides of a pick-up booking into one web app.</p>
+  <div class="lm-grid">
+    <div class="lm-tour">
+      <div class="lm-group" role="group" aria-label="Choose a LaundryMate view">
+        <button type="button" aria-pressed="true">Overview</button>
+        <button type="button" aria-pressed="false">Customer</button>
+        <button type="button" aria-pressed="false">Admin</button>
+        <button type="button" aria-pressed="false">Staff</button>
+      </div>
+      <figure>
+        <div class="lm-screen">
+          <button id="lm-open" type="button" aria-haspopup="dialog" aria-label="Enlarge LaundryMate home page">
+            <img id="lm-shot" src="assets/laundrymate/home.webp" alt="LaundryMate home page">
+          </button>
+        </div>
+        <figcaption>
+          <div class="lm-controls">
+            <button type="button" id="lm-view"><svg class="icon i-expand" aria-hidden="true" focusable="false"><use href="#ico-expand"></use></svg> Gallery</button>
+            <div>
+              <button id="lm-prev" type="button" aria-label="Previous LaundryMate screen"><svg class="icon i-left" aria-hidden="true" focusable="false"><use href="#ico-left"></use></svg></button>
+              <span id="lm-count">1 / 18</span>
+              <button id="lm-next" type="button" aria-label="Next LaundryMate screen"><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="lm-name">The pick-up service</h3>
+            <p id="lm-caption">Customers can check services and prices before creating an account or signing in.</p>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="lm-bill" role="group" aria-labelledby="lm-try">
+      <div class="eyeline">Interactive example</div>
+      <h3 id="lm-try">Price a pick-up</h3>
+      <label for="lm-service">Laundry service</label>
+      <select id="lm-service">
+        <option value="5" data-unit="kg">Wash &amp; Fold</option>
+        <option value="7" data-unit="kg">Wash &amp; Iron</option>
+        <option value="12" data-unit="item">Dry Cleaning</option>
+        <option value="25" data-unit="item">Comforter Cleaning</option>
+      </select>
+      <div class="lm-line lm-qty"><span id="lm-unit">Weight (kg)</span>
+        <div class="lm-step" role="group" aria-labelledby="lm-unit">
+          <button type="button" id="lm-sub" aria-label="Decrease quantity">−</button>
+          <span id="lm-qty">5</span>
+          <button type="button" id="lm-add" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="lm-line"><span id="lm-rate">5 kg × RM5</span><span id="lm-base">RM25</span></div>
+      <div class="lm-line"><span>Doorstep pick-up</span><span>RM3</span></div>
+      <label class="lm-line lm-check"><span><input id="lm-express" type="checkbox" checked> Express service</span><span id="lm-fee">RM5</span></label>
+      <div class="lm-line lm-total"><span>Estimated total</span><output id="lm-total" for="lm-service lm-express" aria-live="polite">RM33</output></div>
+      <p>Based on the standard rates. This demo doesn’t place an order.</p>
+    </div>
+  </div>
+  <div class="lm-links"><a class="simple" target="_blank" rel="noopener noreferrer" href="https://najwaellyna.unisza.work/">Open LaundryMate <svg class="icon i-link" aria-hidden="true" focusable="false"><use href="#ico-link"></use></svg></a><span>University demo. Explore all three roles here without signing in.</span></div>
+  <div class="bridge"><div><svg class="icon i-shield" aria-hidden="true" focusable="false"><use href="#ico-shield"></use></svg></div><p><b>Who can mark an order as paid?</b><br>Staff can update a job from “Picked Up” to “Washing”. The payment field belongs to the admin. I’d test whether the server checks both the person’s role and their assignment before it saves a change.</p><a class="simple" href="#security">Try the security lab <svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></div>
 </section>
 
 <section id="careers" class="section tint"><div class="wrap">
@@ -308,6 +376,7 @@
 <div class="dialog-top"><div class="eyeline"><svg class="icon i-grid" aria-hidden="true" focusable="false"><use href="#ico-grid"></use></svg> Lecturer quick navigation</div><button class="dialog-tool" aria-label="Close guide" id="closerubric"><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="#ico-close"></use></svg></button></div>
 <h2>Portfolio <em>guide.</em></h2>
 <div class="parts"><a href="#about"><i>A</i><span><b>Background &amp; career direction</b><small>My degree, interests and experience</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#careers"><i>B</i><span><b>Career exploration</b><small>Three roles and their job requirements</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#security"><i>C</i><span><b>Career &amp; network security</b><small>My choice, booking simulator and quiz</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#future"><i>D</i><span><b>Future prospects</b><small>AI-assisted development and Zero Trust</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#skills"><i>E</i><span><b>Transferable skills &amp; gaps</b><small>Six self-assessments with evidence</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#plan"><i>F</i><span><b>Development plan</b><small>Six months of measurable goals</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#reflection"><i>G</i><span><b>Personal reflection</b><small>What changed and my first commitment</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a><a href="#evidence"><i>H</i><span><b>Evidence &amp; references</b><small>Photos, work experience and sources</small></span><svg class="icon i-right" aria-hidden="true" focusable="false"><use href="#ico-right"></use></svg></a></div>
-<div class="extras"><a href="#project">Video &amp; slides</a><a href="#certificates">Certificates</a><a href="#experience">Experience</a><a href="#sources">References</a></div>
+<div class="extras"><a href="#project">iRISE video &amp; slides</a><a href="#laundrymate">LaundryMate</a><a href="#certificates">Certificates</a><a href="#experience">Experience</a><a href="#sources">References</a></div>
 </dialog>
-<script src="portfolio.js"></script></body></html>
+<script src="portfolio.js?v=projects"></script>
+<script src="academic.js"></script></body></html>
