@@ -74,3 +74,63 @@
   window.addEventListener('pageshow', calculate);
   calculate();
 })();
+
+// Use the same viewer as the photo collection, with only the selected report excerpts.
+(() => {
+  const figures = {
+  "projects/goactive": [
+    "projects/goactive",
+    "GoActive",
+    "Event discovery",
+    "ClubFeed lists approved events by category and gives students a way to submit an event. Figure 5.2(a), GoActive report, p. 4."
+  ],
+  "projects/events": [
+    "projects/events",
+    "GoActive",
+    "My Events",
+    "The student can review an upcoming registration and choose whether to cancel. Figure 5.2(c), GoActive report, p. 4."
+  ],
+  "projects/melon": [
+    "projects/melon",
+    "Melon-Lens",
+    "On-device classification",
+    "The scan screen lets the user load a photo and start the local model. Melon-Lens development report, p. 5."
+  ],
+  "projects/court": [
+    "projects/court",
+    "Badminton Court Booking System",
+    "Booking and payment records",
+    "The booking has its own status and time interval. Payment has a separate status and a booking reference. Sections 4.4–4.5, database report, p. 7."
+  ],
+  "projects/clinic": [
+    "projects/clinic",
+    "Smart Clinic Appointment System",
+    "Earned value summary",
+    "The team calculated a positive cost variance and a negative schedule variance for a simulated clinic project. Table 4, cost management report, printed p. 12."
+  ]
+};
+  Object.assign(albumData, figures);
+  const names = Object.keys(figures);
+  document.querySelectorAll('[data-proof]').forEach(button => {
+    button.addEventListener('click', () => openViewer(names, button.dataset.proof));
+  });
+  const checkbox = document.getElementById('power-proof');
+  function example() {
+    document.getElementById('power-result').textContent = checkbox.checked ? 'Evidence found' : 'Needs review';
+    document.getElementById('gap-note').textContent = checkbox.checked
+      ? 'The new sentence supports Power BI. The new analysis clears the gap and keeps the original result in the history.'
+      : 'The first sentence supports SQL. I’d ask about Power BI before suggesting a course.';
+  }
+  checkbox.addEventListener('change', example);
+  example();
+  const panels = Array.from(document.querySelectorAll('#projects details'));
+  let prior;
+  window.addEventListener('beforeprint', () => {
+    prior = panels.map(p => p.open);
+    panels.forEach(p => p.open = true);
+  });
+  window.addEventListener('afterprint', () => {
+    if (prior) panels.forEach((p, i) => p.open = prior[i]);
+    prior = null;
+  });
+})();

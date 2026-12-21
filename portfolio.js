@@ -12,7 +12,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 const sections=all('main section[id]');
 function activeNav(){
   const current=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.33).pop();
-  const id=current?.id==='laundrymate'?'project':current?.id;
+  const id=['project','laundrymate','projects'].includes(current?.id)?'projects':current?.id;
   const max=document.documentElement.scrollHeight-innerHeight;
   $('.reading').style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/(max||1)))+')';
   all('#menu a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
@@ -246,10 +246,10 @@ const albumData={
  ]
 };
 // The guide and gallery use native dialogs so keyboard focus stays inside.
-const guide=$('#rubric'),viewer=$('#viewer'),film=$('#film');
+const guide=$('#directory'),viewer=$('#viewer'),film=$('#film');
 $('#guide').onclick=()=>guide.showModal();
-$('#closerubric').onclick=()=>guide.close();
-all('#rubric a').forEach(a=>a.onclick=()=>{
+$('#closedirectory').onclick=()=>guide.close();
+all('#directory a').forEach(a=>a.onclick=()=>{
  guide.close();
  if(a.hash==='#certificates')filterAlbum(7);
 });

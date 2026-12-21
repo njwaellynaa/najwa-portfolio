@@ -84,3 +84,94 @@
  #laundrymate{break-inside:avoid}
 }
 @media(max-width:370px){#laundrymate .kicker{font-size:.62rem;letter-spacing:.055em;gap:5px}#laundrymate .kicker i{width:10px}}
+/* Project collection and research timeline */
+#projects{padding-bottom:0}
+#projects [id]{scroll-margin-top:24px}
+#projects .acad-jump{justify-content:space-between;gap:10px 20px;margin-bottom:30px}
+#fyp,.study-card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface)}
+#fyp{padding:clamp(20px,3vw,48px);background:radial-gradient(ellipse at right top,#272047,transparent 70%),var(--surface)}
+.study-top,.matched,.study-footer{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.study-top{font-size:.88rem;color:var(--body);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:15px}
+.study-top span:first-child{color:#98ecda}
+.study-top span:first-child:before{content:'';background:currentColor;width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:10px}
+.study-grid,.fyp-eval,.study-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.study-grid{margin-block:30px;grid-template-columns:1.2fr 1fr;align-items:center}
+.study-grid h3{font:400 clamp(1.9rem,3.1vw,3.25rem)/1.13 var(--serif);letter-spacing:-.032em;margin-bottom:20px;text-wrap:balance}
+.match{background:#090a1dc7;border:1px solid var(--line);border-radius:19px;padding:clamp(18px,2vw,30px);font-size:.95rem}
+.match h4{font-size:1.27rem;line-height:1.26;margin:9px 0}
+.match blockquote{margin:14px 0;color:var(--gold);border-left:2px solid;padding-left:14px}
+.match label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;cursor:pointer;background:#b79dff15;border:1px solid #b79dff5c;border-radius:10px;margin-bottom:10px}
+.match input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+.matched{color:var(--body);border-bottom:1px solid var(--line);padding-block:8px}
+.matched b,.match:has(:checked) #power-result{color:#98ecda;font-size:.87rem}
+#power-result{color:var(--gold)}
+#gap-note{margin-top:14px}
+.match small{display:block;margin-top:12px;font-size:.8rem;color:#b3b3d0}
+#projects details{border-top:1px solid var(--line)}
+#projects summary{display:flex;align-items:center;gap:14px;color:var(--accent);font-weight:700;cursor:pointer;list-style:none;padding-top:18px;line-height:1.36}
+#projects summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#projects summary::-webkit-details-marker{display:none}
+#projects summary:after{margin-left:auto;content:'+';color:var(--gold);font-size:1.25em}
+#projects details[open] summary:after{content:'−'}
+#projects details[open] summary{margin-bottom:14px}
+.study-name{font-weight:600;color:var(--ink)}
+.gantt{margin:24px 0 30px;font-size:.92rem}
+.axis,.study-line{display:grid;grid-template-columns:minmax(300px,36%) repeat(14,1fr);padding:8px 0;align-items:center;border-bottom:1px solid var(--line)}
+.axis span{font-size:.8rem;text-align:center;color:var(--accent)}
+.study-line i{border-radius:20px;height:8px;background:var(--accent);margin-inline:3px}
+.study-line:nth-child(2n) i{background:#87d6ce}
+.study-line small{float:right;color:var(--body);margin-right:14px}
+.fyp-eval p{margin-top:6px;font-size:.97rem}
+.study-cards{gap:24px;margin-top:24px}
+.study-visual{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;height:245px;background:radial-gradient(ellipse at center,#41376a,#201c3f)}
+#melon .study-visual{background:radial-gradient(ellipse at center,#24564e,#112834)}
+#court .study-visual{background:radial-gradient(ellipse at center,#343b64,#191d36)}
+#clinic .study-visual{background:radial-gradient(ellipse at center,#583d43,#2b1c31)}
+.study-visual img{height:85%;width:auto;max-width:80%;object-fit:contain;border-radius:6px;transition:transform .2s}
+#goactive .study-visual img{max-width:43%}
+.study-visual:hover img{transform:translateY(-4px)}
+.study-visual span{position:absolute;bottom:14px;right:15px;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:18px;font-size:.8rem;background:#0a0b22ec;color:#fff;border:1px solid var(--line)}
+.study-copy{padding:clamp(20px,2.3vw,34px)}
+.study-copy h3{margin:8px 0;font-size:1.6rem;line-height:1.17}
+.study-stack{color:var(--gold);font-size:.88rem}
+.study-copy details{margin-top:19px;font-size:.97rem}
+.study-footer{margin-top:28px;gap:16px;font-weight:700;color:var(--accent)}
+.study-footer span{color:var(--gold)}
+.study-footer a:hover{text-decoration:underline}
+.current-work{border-left:2px solid var(--gold);padding-left:17px;margin:18px 0}
+.current-work b{display:block;color:var(--gold);margin-bottom:4px}
+@media(max-width:960px){
+ .study-grid,.fyp-eval{grid-template-columns:minmax(0,1fr)}
+ .study-cards{gap:16px}
+ .study-line,.axis{grid-template-columns:minmax(275px,42%) repeat(14,1fr)}
+}
+@media(max-width:760px){
+ .study-cards{grid-template-columns:minmax(0,1fr)}
+ .study-line,.axis{grid-template-columns:repeat(14,minmax(0,1fr))}
+ .study-line span{grid-column:1/-1;margin-bottom:5px;font-size:.82rem}
+ .study-line small{margin-right:0;float:none;margin-left:5px;color:var(--gold)}
+ .axis b{display:none}
+ .study-line i{grid-row:2;height:5px}
+ .study-visual{height:210px}
+ .study-grid h3{font-size:clamp(1.65rem,6vw,2.25rem)}
+ .study-grid{margin-block:22px}
+ #projects .acad-jump{font-size:.88rem;justify-content:flex-start;gap:14px 18px}
+ .match label{padding:9px}
+ .matched{gap:4px 9px}
+ .study-name{overflow-wrap:anywhere}
+}
+@media(max-width:400px){
+ #fyp{padding:17px}
+ .match{padding:13px}
+ .study-top{font-size:.8rem}
+ .study-grid h3{font-size:1.55rem}
+}
+@media print{
+ .study-grid,.study-cards,.fyp-eval{display:block}
+ .study-visual{height:160px}
+ .study-card,.match,.gantt{break-inside:avoid;margin:14px 0}
+ #fyp,.study-card{overflow:visible}
+ .study-visual span,.study-footer,.acad-jump{display:none}
+ #projects .study-line i{border-bottom:4px solid #555}
+ #projects .study-line:nth-child(even) i{border-color:#999}
+}
