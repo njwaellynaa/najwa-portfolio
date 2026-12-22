@@ -232,9 +232,9 @@
 #reflection .reflection-photo{aspect-ratio:1080/716}
 #reflection .reflection-photo img{object-position:center}
 .journal #r1 + p{margin-top:1em}
-#highlights .t1 img{position:absolute;inset:0;width:100%;height:calc(100% - 88px);object-position:62% 48%}
-#highlights .t1{background:#0c0d22}
-#highlights .t1 .tile-copy{background:linear-gradient(transparent,#0c0d22 59%)}
+#highlights .t1 img{position:absolute;inset:0;width:100%;height:100%;object-position:var(--pos)}
+#highlights .t1{width:100%;background:#0c0d22}
+#highlights .t1 .tile-copy{background:linear-gradient(transparent,rgba(7,8,26,.84) 43%,#0c0d22)}
 #highlights .t1 .tile-copy strong{font-size:clamp(1.4rem,2.1vw,2.1rem)}
 #policy-checks{scroll-margin-top:22px}
 #policy-checks>p{max-width:82ch}
@@ -247,7 +247,7 @@
 #skills .gap-key b{color:var(--gold)}
 @media(max-width:760px){
  #skills .gap-key{margin:0 0 20px}
- #highlights .t1 img{height:calc(100% - 68px);object-position:50% 44%}
+ #highlights .t1{aspect-ratio:1/1.08}
  #highlights .t1 .tile-copy strong{font-size:clamp(1.13rem,5vw,1.64rem)}
  #highlights .t1 .tile-copy span{margin-top:5px}
 }
@@ -258,4 +258,34 @@
  #policy-checks[open]{break-inside:avoid}
  #policy-checks h3{margin-top:0}
  #reflection .reflection-photo{aspect-ratio:auto}
+}
+
+/* Allow the team and group photographs to retain their framing. */
+@media screen and (min-width:761px){
+ #album{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #album figure{grid-column:span 2}
+ #album .landscape{grid-column:span 3}
+ #skills thead th:nth-child(1){width:17%}
+ #skills thead th:nth-child(2){width:19%}
+ #skills thead th:nth-child(3){width:27%}
+ #skills thead th:nth-child(4){width:11%}
+ #skills th,#skills td{padding-right:clamp(14px,1.55vw,24px)}
+ #skills td:last-child{padding-right:0}
+}
+@media screen and (min-width:761px) and (max-width:980px){
+ #skills table{font-size:.93rem}
+ #skills thead th{font-size:.87rem}
+ #skills th,#skills td{padding-right:12px}
+ #highlights .t1 img{object-position:50% 59%}
+}
+@media screen and (max-width:760px){
+ #album .landscape{grid-column:span 2}
+ #skills td:nth-child(3)::before{display:block}
+ #skills td:nth-child(4)::before{display:inline-block;margin-right:10px}
+}
+@media screen{
+ #album .landscape .tile{aspect-ratio:1080/716}
+ #album .tile img{position:absolute;inset:0}
+ #album .landscape img{object-fit:contain}
+ #album .landscape .tile:hover img{transform:none}
 }

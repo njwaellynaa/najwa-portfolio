@@ -28,7 +28,7 @@ function switchGroup(key,onpress){
 }
 switchGroup('path',choice=>{all('.career').forEach(el=>el.hidden=el.id!==choice)});
 switchGroup('filter',choice=>{all('[data-skill]').forEach(el=>el.hidden=choice!=='all'&&choice!==el.dataset.skill)});
-all('#skills tbody td').forEach(td=>td.setAttribute('data-label',all('thead th')[td.cellIndex].textContent));
+all('#skills tbody td').forEach(td=>td.setAttribute('data-label',all('#skills thead th')[td.cellIndex].textContent));
 const policy=[
   ['Connection refused','The app should stop before sending any credentials over plain HTTP. A secure connection must come first, even for the owner.'],
   ['Sign-in required','The connection is encrypted, but the service has no valid session. It needs a verified identity before checking who owns the booking.'],
@@ -150,7 +150,7 @@ const albumData={
  ],
  "google": [
   "google",
-  "About me",
+  "Google Hackathon",
   "At Google Malaysia",
   "I came here with Team Phantomic to pitch a way for students to find a court and someone to play with.",
   "50% 46%"
@@ -161,6 +161,13 @@ const albumData={
   "Pitching at Google Malaysia",
   "I led Team Phantomic in the public university final of the Gemini No-Code Hackathon. The panel included the Country Director for Google for Education in Malaysia and Brunei. Presenting gave me confidence. The judges’ comments reminded me how much I could learn by listening.",
   "60% 48%"
+ ],
+ "google-group": [
+  "google-group",
+  "Google Hackathon",
+  "The hackathon group photo",
+  "Team Phantomic and I joined the other participants at Google Malaysia for the 2025 Gemini No-Code Hackathon. We presented Campus Sports Buddy in the public university final.",
+  "50% 50%"
  ],
  "phantomic": [
   "phantomic",
@@ -196,6 +203,13 @@ const albumData={
   "First place at UniSZA",
   "I placed first among UniSZA participants and qualified for the national final of Top Coders Malaysia 2026.",
   "55% 69%"
+ ],
+ "top-hamper": [
+  "top-hamper",
+  "Top Coders Malaysia",
+  "A hamper to take home",
+  "That’s me hugging the hamper at Top Coders Malaysia. I solved the challenges in Python, placed first among the UniSZA participants and qualified for the national final.",
+  "50% 70%"
  ],
  "top-team": [
   "top-team",
@@ -312,14 +326,19 @@ function filterAlbum(value){
 }
 function showSet(){
  const selected=photographs.filter(f=>!subset||Number(f.dataset.index)===subset);
- const list=expanded?selected:selected.slice(0,6);
+ const list=expanded?selected:selected.slice(0,8);
  photographs.forEach(f=>f.hidden=!list.includes(f));
  $('#count').textContent='Showing '+list.length+' of '+selected.length+' photos';
  $('#viewall').hidden=!!subset;
  $('#viewall').firstChild.nodeValue=expanded?'Show fewer photos ':'Show all photos ';
  $('#viewall').setAttribute('aria-expanded',String(expanded));
 }
-groupButtons.forEach(b=>b.onclick=()=>filterAlbum(b.dataset.set));
+groupButtons.forEach(b=>b.onclick=()=>{
+ filterAlbum(b.dataset.set);
+ if(b.id || groupButtons.some(item=>item.id && '#'+item.id===location.hash)){
+   history.replaceState(null,'','#'+(b.id||'evidence'));
+ }
+});
 $('#viewall').onclick=()=>{expanded=!expanded;showSet();if(!expanded)$('#evidence').scrollIntoView()};
 filterAlbum(0);
 const captions=[
@@ -364,10 +383,20 @@ function openViewer(list,key,slides=false){
  present();viewer.showModal();$('#close').focus({preventScroll:true});
 }
 const sequence=photographs.map(el=>el.querySelector('button').dataset.photo);
+function eventSequence(featured){
+ const group=photographs[sequence.indexOf(featured)].dataset.index;
+ return [featured,...sequence.filter((key,i)=>key!==featured && photographs[i].dataset.index===group)];
+}
+const teamPhotos=eventSequence('phantomic'),coderPhotos=eventSequence('top-trophy');
 all('[data-photo]').forEach(b=>b.onclick=()=>{
- const fromAlbum=b.closest('#album')&&subset;
- const list=fromAlbum?photographs.filter(el=>Number(el.dataset.index)===subset).map(el=>el.querySelector('button').dataset.photo):b.closest('#beyond')?['disney','skyline','books']:sequence;
- openViewer(list,b.dataset.photo);
+ const key=b.dataset.photo;
+ let list=sequence;
+ if(b.closest('#beyond'))list=['disney','skyline','books'];
+ else if(b.closest('#album')){
+   if(subset)list=photographs.filter(el=>Number(el.dataset.index)===subset).map(el=>el.querySelector('button').dataset.photo);
+ }else if(teamPhotos.includes(key))list=teamPhotos;
+ else if(coderPhotos.includes(key))list=coderPhotos;
+ openViewer(list,key);
 });
 const showDeck=page=>openViewer(captions.map((x,i)=>i),page,true);
 $('#slides').onclick=()=>showDeck(0);
@@ -428,9 +457,9 @@ function route(){
  if(hash==='policy-checks')$('#policy-checks').open=true;
  const month=milestones.find(a=>a.id===hash);
  if(month){setMonth(month,true);month.scrollIntoView({block:'start'})}
- if(hash==='certificates'){filterAlbum(7);$('#evidence').scrollIntoView()}
+ const category=groupButtons.find(button=>button.id && button.id===hash);
+ if(category){filterAlbum(category.dataset.set);$('#evidence').scrollIntoView({block:'start'})}
 }
-groupButtons[7].id='certificates';
 all('.month').forEach(link=>link.addEventListener('click',()=>setMonth(document.getElementById(link.hash.slice(1)),true)));
 all('a[href="#certificates"]').forEach(a=>a.onclick=ev=>{
  ev.preventDefault();if(guide.open)guide.close();history.pushState(null,'','#certificates');route();
