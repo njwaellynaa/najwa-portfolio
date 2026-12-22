@@ -433,34 +433,22 @@ film.addEventListener('error',()=>{
  play.hidden=true;
  const a=document.createElement('a');a.href=film.src;a.textContent='Open the presentation video';a.id='fallback';a.className='btn solid';a.target='_blank';a.rel='noopener';$('#stage').append(a);
 });
-// Each skill links to the corresponding month. A deep link also opens its details.
-const milestones=all('#months article'),toggleAll=$('#allmonths');
-function setMonth(a,status){
- a.querySelector('button').setAttribute('aria-expanded',String(status));
- a.querySelector('.goal').hidden=!status;
- a.classList.toggle('selected',status);
- const open=milestones.every(m=>m.classList.contains('selected'));
- toggleAll.setAttribute('aria-expanded',String(open));toggleAll.firstChild.nodeValue=open?'Collapse all months ':'Expand all months ';
-}
-milestones.forEach((a,i)=>{
- const b=document.createElement('button'),g=document.createElement('div');
- b.className='month-head';g.className='goal';g.id=a.id+'-goal';
- b.setAttribute('aria-controls',g.id);const h=a.querySelector('h3'),label=a.querySelector('.eyeline');
- const title=document.createElement('span');title.textContent=h.textContent;title.className='month-title';
- b.append(label,title);h.replaceChildren(b);
- g.append(...a.querySelectorAll('p'));a.append(g);setMonth(a,!i);
- b.onclick=()=>setMonth(a,g.hidden);
-});
-toggleAll.onclick=()=>{const open=toggleAll.getAttribute('aria-expanded')!=='true';milestones.forEach(m=>setMonth(m,open))};
+// Keep bookmarks to the former monthly plan working after the move to career goals.
+const planBookmarks=new Map([
+ ['january','security-foundations'],['february','privacy-review'],['march','access-testing'],
+ ['april','security-community'],['may','security-community'],['june','publish-case-study']
+]);
 function route(){
  let hash=location.hash.slice(1);
  if(hash==='policy-checks')$('#policy-checks').open=true;
- const month=milestones.find(a=>a.id===hash);
- if(month){setMonth(month,true);month.scrollIntoView({block:'start'})}
+ if(planBookmarks.has(hash)){
+   hash=planBookmarks.get(hash);
+   history.replaceState(null,'','#'+hash);
+   document.getElementById(hash).scrollIntoView({block:'start'});
+ }
  const category=groupButtons.find(button=>button.id && button.id===hash);
  if(category){filterAlbum(category.dataset.set);$('#evidence').scrollIntoView({block:'start'})}
 }
-all('.month').forEach(link=>link.addEventListener('click',()=>setMonth(document.getElementById(link.hash.slice(1)),true)));
 all('a[href="#certificates"]').forEach(a=>a.onclick=ev=>{
  ev.preventDefault();if(guide.open)guide.close();history.pushState(null,'','#certificates');route();
 });
@@ -469,10 +457,10 @@ const compare=$('#careers .compare'),policyDetails=$('#policy-checks');
 let printState;
 $('#print').onclick=()=>window.print();
 window.addEventListener('beforeprint',()=>{
- printState={compare:compare.open,policyOpen:policyDetails.open,months:milestones.map(m=>m.classList.contains('selected'))};compare.open=true;policyDetails.open=true;milestones.forEach(a=>setMonth(a,true));
+ printState={compare:compare.open,policyOpen:policyDetails.open};compare.open=true;policyDetails.open=true;
 });
 window.addEventListener('afterprint',()=>{
- if(!printState)return;compare.open=printState.compare;policyDetails.open=printState.policyOpen;milestones.forEach((a,i)=>setMonth(a,printState.months[i]));
+ if(!printState)return;compare.open=printState.compare;policyDetails.open=printState.policyOpen;
 });
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 if(!reduced.matches){

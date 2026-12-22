@@ -6,7 +6,7 @@
 <title>Najwa Ellyna · Software Engineering &amp; Application Security</title>
 <meta name="description" content="Najwa Ellyna, a Computer Science student at UniSZA. Explore mobile and web projects, ongoing work on IT job recommendations and an interactive application security lab.">
 <link rel="stylesheet" href="style.css?v=se4">
-<link rel="stylesheet" href="academic.css?v=se7">
+<link rel="stylesheet" href="academic.css?v=se8">
 <link rel="preload" as="image" href="assets/najwa.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f5cf95' d='M23 2A18 18 0 1 0 38 25 15 15 0 1 1 23 2Z M29 4L31 10 37 12 31 14 29 20 27 14 21 12 27 10Z'/%3E%3C/svg%3E">
 </head><body><svg xmlns="http://www.w3.org/2000/svg" height="0" width="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
@@ -262,7 +262,7 @@
 <p class="note">This is my proposed policy for a future version. The simulation uses fictional records, runs in your browser and never changes a real booking.</p>
 <details class="compare" id="policy-checks">
 <summary><svg class="icon" aria-hidden="true"><use href="#ico-shield"></use></svg>Compare all six decisions</summary>
-<p>I expect only the owner on HTTPS to be allowed to cancel. Plain HTTP should always stop the request first. These checks compare my expected outcomes with the browser simulation. My <a href="#march" class="month">March tests</a> will check actual stored records in a separate practice project.</p>
+<p>I expect only the owner on HTTPS to be allowed to cancel. Plain HTTP should always stop the request first. These checks compare my expected outcomes with the browser simulation. I’ll apply the same ownership rule to two fictional applicants in my <a href="#access-testing" class="month">FYP access tests</a> and check the stored results.</p>
 <div id="check-results" class="rolegrid"></div><p class="check-summary" id="check-summary" aria-live="polite"></p>
 </details>
 <div class="cols principles">
@@ -285,40 +285,92 @@
 <article><h3>AI in software products</h3><p>In my FYP, a resume is a source of evidence. If a model treats text inside it as instructions, the advice could change for the wrong reason. As an application security engineer, I’d review how the team separates applicant data from instructions and what personal details reach the model.&nbsp;<a href="#ref-16" class="cite" aria-label="Reference 16">[16]</a></p>
 <p><b>What I’ll practise</b> I’ll check file type and size before processing a resume.&nbsp;<a class="cite" href="#ref-17" aria-label="Reference 17">[17]</a> I’ll also compare two sample recommendations with a reviewed catalogue. If there’s no approved course, I expect no link. I’ll record both decisions in my FYP test notes.&nbsp;<a class="cite" href="#ref-18" aria-label="Reference 18">[18]</a></p></article>
 <article><h3>Zero Trust and identity</h3><p>A student can move from campus Wi-Fi to mobile data during a session. Under Zero Trust, network location alone cannot establish trust. My reviews would cover how the service evaluates identity, device context and permissions as conditions change.&nbsp;<a href="#ref-9" class="cite" aria-label="Reference 9">[9]</a></p>
-<p><b>What I’ll practise</b> I’ll map which services may read a result and learn to interpret session logs. In my <a href="#april" class="month">April exercise</a>, I’ll compare the same expired session in two simulated network contexts. Both requests should require a new sign-in.</p></article>
+<p><b>What I’ll practise</b> I’ll map which services may read a result and learn to interpret session logs. For my <a href="#security-community" class="month">peer walkthrough</a>, I’ll compare an expired session on simulated campus Wi-Fi and mobile data. Both requests should require a new sign-in.</p></article>
 </div></div></section>
 <section id="skills" class="section wrap"><div class="kicker"><svg class="icon i-star" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg> Transferable skills &amp; gaps</div>
 <h2>Where I <em>stand.</em></h2>
-<p class="sub">I’m ready to apply for a supervised role like the <a class="inline" href="#ref-5">nCrypt internship</a>. I can bring Python, SQL and team leadership. The <a class="inline" href="#ref-1">Sopra Steria role</a> also expects experience guiding teams and reviewing releases. My first priority is proving who can change a record, because one missed check could affect another student’s data.</p>
+<p class="sub">I’m ready to apply for a supervised role like the <a class="inline" href="#internship-heading">nCrypt internship</a>. I can bring Python, SQL and team leadership. The <a class="inline" href="#ref-1">Sopra Steria role</a> also expects experience guiding teams and reviewing releases. My first priority is proving who can change a record, because one missed check could affect another student’s data.</p>
 <p class="note gap-key"><b>How I rated the gaps</b> &nbsp;High means I still need a practical demonstration. Moderate means I can show related work but need to apply it in a security review. Small means I can already show the skill and need feedback in a new setting.</p>
 <div class="filter" role="group" aria-label="Filter skills"><button type="button" data-filter="all" aria-pressed="true">All skills</button><button type="button" data-filter="priority" aria-pressed="false">Priority gaps</button><button type="button" data-filter="build" aria-pressed="false">Strengths to build on</button></div>
 <table aria-label="My readiness for application security"><thead><tr><th scope="col">Career requirement</th><th scope="col">My current ability</th><th scope="col">Evidence</th><th scope="col">Gap</th><th scope="col">Improvement needed</th></tr></thead>
 <tbody>
-<tr data-skill="priority"><th scope="row">API authorisation</th><td>Beginner. I can model a rule in a browser.</td><td><a class="inline" href="#laundrymate">LaundryMate</a> shows different controls for staff and admins. My lab shows <a class="inline" href="#policy-checks">six simulated cases</a>. I still need a server and database test.</td><td><span>High</span></td><td>Test who can cancel a booking and confirm that only an authorised request changes the stored record. <a class="month" href="#march">March goal</a></td></tr>
-<tr data-skill="priority"><th scope="row">Network security</th><td>Foundational. I can explain what HTTPS protects.</td><td>My <a href="#security" class="inline">Security Lab</a> separates the connection, sign-in and ownership checks. I haven’t traced a full request yet.</td><td><span>High</span></td><td>Annotate a request trace with the TLS boundary, session decision and database outcome. <a class="month" href="#april">April goal</a></td></tr>
-<tr data-skill="priority"><th scope="row">Security design review</th><td>Developing. I can map how a user signs up.</td><td>I designed the <a href="#goactive" class="inline">GoActive</a> registration flow. I haven’t documented a peer review yet.</td><td><span>High</span></td><td>Review a repeated cancellation with a coursemate. Agree on what must stay unchanged after the second request. <a class="month" href="#may">May goal</a></td></tr>
-<tr data-skill="build"><th scope="row">Programming</th><td>Intermediate. I can solve timed Python problems.</td><td>I placed first among UniSZA participants at <button data-photo="top-solo" class="inline">Top Coders Malaysia</button> using Python. I still need repeatable tests.</td><td><span>Moderate</span></td><td>Run six tests automatically in GitHub Actions. Check any AI suggestions against the expected outcomes.&nbsp;<a class="cite" href="#ref-10" aria-label="Reference 10">[10]</a> <a class="month" href="#march">March goal</a></td></tr>
-<tr data-skill="build"><th scope="row">Data handling</th><td>Foundational. I can link records in SQL.</td><td>Our <a href="#court" class="inline">court database</a> linked users to bookings. I still need to demonstrate how I limit API responses.</td><td><span>Moderate</span></td><td>Design separate data models, use parameterised queries and confirm booking responses contain no health fields. <a class="month" href="#february">February goal</a></td></tr>
-<tr data-skill="build"><th scope="row">Team communication</th><td>Confident. I can present a team decision and listen to feedback.</td><td>I led <button data-photo="phantomic" class="inline">Team Phantomic</button> and <button data-photo="google-pitch" class="inline">pitched to judges</button>. I need practice explaining a risk to a developer.</td><td><span>Small</span></td><td>Explain a denied request. Ask a peer to restate the rule and use their feedback to improve my explanation. <a class="month" href="#may">May goal</a></td></tr>
-<tr data-skill="build"><th scope="row">Planning under pressure</th><td>Confident with events. I can coordinate people and deadlines.</td><td>I managed match schedules and equipment for KAKOM and inter-college sport. I have less experience planning a software release.</td><td><span>Moderate</span></td><td>Track one release against my deadlines. Record one change of plan and its reason if a task slips. <a class="month" href="#june">June goal</a></td></tr>
+<tr data-skill="priority"><th scope="row">API authorisation</th><td>Beginner. I can model a rule in a browser.</td><td><a class="inline" href="#laundrymate">LaundryMate</a> shows different controls for staff and admins. My lab shows <a class="inline" href="#policy-checks">six simulated cases</a>. I still need a server and database test.</td><td><span>High</span></td><td>Use two fictional applicants to check that only the owner can change a saved result. <a class="month" href="#access-testing">Access tests</a></td></tr>
+<tr data-skill="priority"><th scope="row">Network security</th><td>Foundational. I can explain what HTTPS protects.</td><td>My <a href="#security" class="inline">Security Lab</a> separates the connection, sign-in and ownership checks. I haven’t traced a full request yet.</td><td><span>High</span></td><td>Annotate a request trace with the TLS boundary, session decision and database outcome. <a class="month" href="#security-foundations">Zero Trust module</a> · <a class="month" href="#security-community">Peer walkthrough</a></td></tr>
+<tr data-skill="priority"><th scope="row">Security design review</th><td>Developing. I can map how a user signs up.</td><td>I designed the <a href="#goactive" class="inline">GoActive</a> registration flow. I haven’t documented a peer review yet.</td><td><span>High</span></td><td>Ask a peer to review where resume data goes in my FYP. Document which fields I can leave out. <a class="month" href="#privacy-review">Design review</a></td></tr>
+<tr data-skill="build"><th scope="row">Programming</th><td>Intermediate. I can solve timed Python problems.</td><td>I placed first among UniSZA participants at <button data-photo="top-solo" class="inline">Top Coders Malaysia</button> using Python. I still need repeatable tests.</td><td><span>Moderate</span></td><td>Run six tests automatically in GitHub Actions. Check any AI suggestions against the expected outcomes.&nbsp;<a class="cite" href="#ref-10" aria-label="Reference 10">[10]</a> <a class="month" href="#access-testing">Automated tests</a></td></tr>
+<tr data-skill="build"><th scope="row">Data handling</th><td>Foundational. I can link records in SQL.</td><td>Our <a href="#court" class="inline">court database</a> linked users to bookings. I still need to show how I decide which fields a service should receive.</td><td><span>Moderate</span></td><td>Check which resume fields the recommendation model needs. Keep contact details out of model inputs. <a class="month" href="#secure-coding">Secure coding course</a> · <a class="month" href="#privacy-review">Data flow diagram</a></td></tr>
+<tr data-skill="build"><th scope="row">Team communication</th><td>Confident. I can present a team decision and listen to feedback.</td><td>I led <button data-photo="phantomic" class="inline">Team Phantomic</button> and <button data-photo="google-pitch" class="inline">pitched to judges</button>. I need practice explaining a risk to a developer.</td><td><span>Small</span></td><td>Explain a denied request. Ask a peer to restate the rule and use their feedback to improve my explanation. <a class="month" href="#security-community">Peer walkthrough</a></td></tr>
+<tr data-skill="build"><th scope="row">Planning under pressure</th><td>Confident with events. I can coordinate people and deadlines.</td><td>I managed match schedules and equipment for KAKOM and inter-college sport. I have less experience planning a software release.</td><td><span>Moderate</span></td><td>Track one release against my deadlines. Record one change of plan and its reason if a task slips. <a class="month" href="#publish-case-study">Portfolio release</a></td></tr>
 </tbody></table>
 </section>
-<section id="plan" class="section tint"><div class="wrap split plan-layout">
-<div><div class="kicker"><svg class="icon i-star" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg> Personal career development plan</div><h2>My next <em>six months.</em></h2>
-<p><b>Goal</b> &nbsp;By June 2027, I want to show an application security team how I reviewed an API, tested its access rules and explained a fix.</p>
-<p class="current-work"><b>Now · Final Year Project I · Ongoing</b>I’m working on IT job recommendations and skill gap analysis. My <a class="inline" href="#fyp">14-week project plan</a> covers the design, model comparisons and testing.</p>
-<p>Alongside my FYP, I’ll set aside two hours a week for a small Python project using fictional bookings. If time gets tight, I’ll keep one cancellation flow and all six tests before adding any other feature.</p>
-<p>I’ll begin with Microsoft Learn’s Zero Trust module. Later, I’ll consider ISC2’s CSSLP certification. It requires four years of relevant experience, with up to one year credited for a qualifying degree.&nbsp;<a href="#ref-11" class="cite" aria-label="Reference 11, ISC2" title="ISC2 · CSSLP experience requirements">[11]</a></p>
-<a class="btn" href="https://learn.microsoft.com/en-us/training/modules/zero-trust-introduction/" target="_blank" rel="noopener noreferrer"><svg class="icon i-cap" aria-hidden="true" focusable="false"><use href="#ico-cap"></use></svg> Open my first module</a><button type="button" id="allmonths" aria-controls="months" aria-expanded="false" class="simple">Expand all months <svg class="icon i-down" aria-hidden="true" focusable="false"><use href="#ico-down"></use></svg></button>
-</div>
-<div class="timeline" id="months">
-<article id="january"><div class="eyeline">January 2027</div><h3>Explain who should have access</h3><p><b>Action</b> &nbsp;In week one, complete Microsoft Learn’s <i>Introduction to Zero Trust</i> and its assessment. Compare my predictions with a coursemate’s for a record owner, another student and a signed-out visitor. Map the phone, API and database, then mark where each decision belongs.&nbsp;<a href="#ref-12" class="cite" aria-label="Reference 12, Microsoft Learn" title="Microsoft Learn · Introduction to Zero Trust">[12]</a></p><p><b>Expected evidence</b> &nbsp;A module result and one annotated diagram showing three checks. I’ll also keep a peer-reviewed table of my three access decisions.</p></article>
-<article id="february"><div class="eyeline">February 2027</div><h3>Build a testable Python API</h3><p><b>Action</b> &nbsp;Build a small Python and SQLite API using January’s access table. Use parameterised queries. For a successful cancellation, check that the response includes only the booking ID and status. Keep wellness records separate.</p><p><b>Expected evidence</b> &nbsp;A GitHub repository with setup notes, a data model and one annotated response showing both permitted fields.</p></article>
-<article id="march"><div class="eyeline">March 2027</div><h3>Automate six access tests</h3><p><b>Action</b> &nbsp;Run six tests in GitHub Actions for the owner, a different student, no session, an expired session, a second cancellation and an unknown booking. Verify the database after each. Only the owner’s first valid request should change a row.&nbsp;<a href="#ref-8" class="cite" aria-label="Reference 8, OWASP" title="OWASP · Broken Object Level Authorization">[8]</a>&nbsp;<a class="cite" href="#ref-20" aria-label="Reference 20">[20]</a></p><p><b>Expected evidence</b> &nbsp;A workflow run showing six expected and actual outcomes, with any failed check documented and retested.</p></article>
-<article id="april"><div class="eyeline">April 2027</div><h3>Check the connection</h3><p><b>Action</b> &nbsp;Trace one request in my local project. Check certificate validation and confirm that the client refuses plain HTTP. Compare an expired session in simulated campus and mobile contexts. Both must require sign-in and leave the record unchanged.&nbsp;<a href="#ref-7" class="cite" aria-label="Reference 7, OWASP" title="OWASP · REST Security Cheat Sheet">[7]</a></p><p><b>Expected evidence</b> &nbsp;One annotated trace, the two session outcomes and a log excerpt with personal data and tokens removed.</p></article>
-<article id="may"><div class="eyeline">May 2027</div><h3>Ask for a code review</h3><p><b>Action</b> &nbsp;Attend an OWASP session online or watch a recorded talk. Ask a coursemate to review the repeat cancellation test, explain the rule back to me and suggest one improvement. Record what I changed and why.&nbsp;<a href="#ref-13" class="cite" aria-label="Reference 13, OWASP" title="OWASP · Community meetings">[13]</a></p><p><b>Expected evidence</b> &nbsp;Three takeaways and one reviewed change with a before-and-after explanation.</p></article>
-<article id="june"><div class="eyeline">June 2027</div><h3>Publish my review and apply</h3><p><b>Action</b> &nbsp;Compare the planned and actual release dates. Publish a case study and a two-minute demo with fictional records. Review three current junior engineering adverts and tailor two applications.</p><p><b>Expected evidence</b> &nbsp;A case study with a release timeline, demo link and private tracker for two applications.</p></article>
-</div></div></section>
+<section id="plan" class="section tint" aria-labelledby="plan-heading"><div class="wrap">
+  <div class="kicker"><svg class="icon i-star" aria-hidden="true" focusable="false"><use href="#ico-star"></use></svg> Personal career development plan</div>
+  <h2 id="plan-heading">My path to <em>application security.</em></h2>
+  <div class="plan-intro">
+    <p>I want to start as a junior software engineer and grow into an <b>Application Security Engineer</b>. Leading Team Phantomic taught me to explain our decisions to judges. Now I want to show a developer how I know a fix works. I’ll practise with fictional applicant data in my <a class="inline" href="#fyp">ongoing Final Year Project</a>.</p>
+    <p class="plan-target">Industrial training target <b>Mid-2027</b></p>
+  </div>
+  <table class="career-plan" aria-labelledby="plan-heading">
+    <thead><tr><th scope="col">Goal</th><th scope="col">Action</th><th scope="col">Expected Evidence</th><th scope="col">Timeline</th></tr></thead>
+    <tbody>
+      <tr id="security-foundations">
+        <th scope="row">Build network security fundamentals</th>
+        <td data-label="Action">Complete Microsoft Learn’s <a class="inline" href="https://learn.microsoft.com/en-us/training/modules/zero-trust-introduction/" target="_blank" rel="noopener noreferrer">Introduction to Zero Trust</a>. Ask a coursemate to assess three access requests independently, then compare our decisions.&nbsp;<a class="cite" href="#ref-12" aria-label="Reference 12">[12]</a></td>
+        <td data-label="Expected Evidence">A passing assessment result and a table comparing our three decisions.</td>
+        <td data-label="Timeline">1–7 Jan 2027</td>
+      </tr>
+      <tr id="secure-coding">
+        <th scope="row">Learn secure coding</th>
+        <td data-label="Action">Set aside two hours a week for OpenSSF’s <a class="inline" href="https://openssf.org/training/courses/" target="_blank" rel="noopener noreferrer">Developing Secure Software</a> course. Apply one lesson to the resume upload in my FYP.&nbsp;<a class="cite" href="#ref-15" aria-label="Reference 15">[15]</a></td>
+        <td data-label="Expected Evidence">An LFD121 completion certificate and one example of a file validation rule I improved.</td>
+        <td data-label="Timeline">Jan–Mar 2027</td>
+      </tr>
+      <tr id="privacy-review">
+        <th scope="row">Review a design for privacy</th>
+        <td data-label="Action">Trace a fictional resume from upload to job recommendations. Review the data flow with a coursemate and remove unnecessary personal details from the model inputs.</td>
+        <td data-label="Expected Evidence">One data flow diagram, a field list and a design decision I can justify.</td>
+        <td data-label="Timeline">Feb 2027</td>
+      </tr>
+      <tr id="internship-search">
+        <th scope="row">Apply for industrial training</th>
+        <td data-label="Action">Compare three Malaysian internship adverts using <a class="inline" href="#internship-heading">nCrypt’s role</a> as a benchmark. Tailor my resume to two openings and practise one interview with a peer.&nbsp;<a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></td>
+        <td data-label="Expected Evidence">Two submitted applications, a private tracker and one answer revised after feedback.</td>
+        <td data-label="Timeline">Feb–Mar 2027</td>
+      </tr>
+      <tr id="access-testing">
+        <th scope="row">Prove who can access a record</th>
+        <td data-label="Action">Test whether the owner, a second applicant and a signed-out visitor can each read or update a fictional FYP result. Run the six Python tests in GitHub Actions.&nbsp;<a class="cite" href="#ref-8" aria-label="Reference 8">[8]</a>&nbsp;<a class="cite" href="#ref-20" aria-label="Reference 20">[20]</a></td>
+        <td data-label="Expected Evidence">A report comparing all six outcomes with my predictions and a database check showing that only the owner’s update changed the record.</td>
+        <td data-label="Timeline">Mar–Apr 2027</td>
+      </tr>
+      <tr id="security-community">
+        <th scope="row">Explain a security risk to others</th>
+        <td data-label="Action">Join one <a href="https://community.owasp.org/meetings/" class="inline" target="_blank" rel="noopener noreferrer">OWASP community meeting</a>. Give a coursemate a five-minute walkthrough of an expired session on two networks. Ask them to explain the rule back to me.&nbsp;<a class="cite" href="#ref-13" aria-label="Reference 13">[13]</a></td>
+        <td data-label="Expected Evidence">Three meeting takeaways, a request trace showing the TLS and session checks, and my revised explanation.</td>
+        <td data-label="Timeline">Apr–May 2027</td>
+      </tr>
+      <tr id="publish-case-study">
+        <th scope="row">Publish my first security case study</th>
+        <td data-label="Action">Set a release date and publish a short GitHub case study showing one FYP privacy decision, its test and the result. Use fictional data throughout.</td>
+        <td data-label="Expected Evidence">A public case study, a two-minute demo and a comparison of planned and actual release dates.</td>
+        <td data-label="Timeline">By May 2027</td>
+      </tr>
+      <tr id="industrial-training">
+        <th scope="row">Gain supervised experience</th>
+        <td data-label="Action">During my internship, ask to join two code reviews. With my supervisor’s approval, write a test for one change and discuss the result.</td>
+        <td data-label="Expected Evidence">Two private review notes and supervisor feedback on one test. Company code stays private.</td>
+        <td data-label="Timeline">Mid-2027 target<br><small>First 8 weeks on placement</small></td>
+      </tr>
+      <tr id="first-role">
+        <th scope="row">Take on security work as a junior engineer</th>
+        <td data-label="Action">Ask a senior engineer to mentor me through two feature reviews. Follow one issue from the initial report to a fix and a repeat test.&nbsp;<a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></td>
+        <td data-label="Expected Evidence">Two review records and a mentor’s assessment of my fix and test.</td>
+        <td data-label="Timeline">First year in a software role</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="plan-review"><b>How I’ll measure progress</b> At the end of each term, I’ll revisit <a href="#skills" class="inline">my skills assessment</a>. I’ll rate my API skills higher once a peer can rerun my tests and confirm that only the owner can change a result.</p>
+</div></section>
 <section id="reflection" class="section wrap split" aria-labelledby="reflection-heading">
 <div class="reflection-intro">
   <div class="kicker"><svg class="icon" aria-hidden="true"><use href="#ico-star"></use></svg> Personal reflection</div>
@@ -343,7 +395,7 @@
   <p id="r3">I can explain that rule more confidently than I can prove it works. My biggest gap is writing a repeatable test that shows the wrong user was denied access and the record stayed unchanged.</p>
   <div class="commitment"><b>My first step · 1–7 January 2027</b>
     <p id="r4">I’ll complete the <a class="inline" href="#ref-12">Zero Trust module</a> and ask a coursemate to predict the outcome of three fictional access requests independently. I’ll compare our answers and document any change to my reasoning.</p>
-    <a href="#january" class="month simple">See my January goal <svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a>
+    <a href="#security-foundations" class="month simple">See my first goal <svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a>
   </div>
 </div>
 </section>
@@ -435,8 +487,8 @@
 <dialog id="directory" aria-label="Quick navigation">
 <div class="dialog-top"><div class="eyeline"><svg class="icon i-grid" aria-hidden="true" focusable="false"><use href="#ico-grid"></use></svg> Quick navigation</div><button class="dialog-tool" aria-label="Close quick links" id="closedirectory"><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="#ico-close"></use></svg></button></div>
 <h2>Explore <em>my work.</em></h2>
-<div class="parts"><a href="#about"><i>01</i><span><b>About me</b><small>UniSZA and my career direction</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#projects"><i>02</i><span><b>Academic projects</b><small>Mobile, web, data and project planning</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#fyp"><i>03</i><span><b>Final Year Project</b><small>Ongoing work and 14-week plan</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#laundrymate"><i>04</i><span><b>LaundryMate</b><small>Three user roles and a price calculator</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#careers"><i>05</i><span><b>Security careers</b><small>My choice and the job adverts I used</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#security"><i>06</i><span><b>Why application security</b><small>My choice and the Security Lab</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#future"><i>07</i><span><b>Emerging technology</b><small>AI and Zero Trust</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#skills"><i>08</i><span><b>Skills in practice</b><small>Strengths and the gaps I’m closing</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#plan"><i>09</i><span><b>Roadmap</b><small>My current work and next six months</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#reflection"><i>10</i><span><b>Reflections</b><small>What I learnt pitching at Google Malaysia</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a></div>
+<div class="parts"><a href="#about"><i>01</i><span><b>About me</b><small>UniSZA and my career direction</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#projects"><i>02</i><span><b>Academic projects</b><small>Mobile, web, data and project planning</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#fyp"><i>03</i><span><b>Final Year Project</b><small>Ongoing work and 14-week plan</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#laundrymate"><i>04</i><span><b>LaundryMate</b><small>Three user roles and a price calculator</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#careers"><i>05</i><span><b>Security careers</b><small>My choice and the job adverts I used</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#security"><i>06</i><span><b>Why application security</b><small>My choice and the Security Lab</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#future"><i>07</i><span><b>Emerging technology</b><small>AI and Zero Trust</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#skills"><i>08</i><span><b>Skills in practice</b><small>Strengths and the gaps I’m closing</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#plan"><i>09</i><span><b>Roadmap</b><small>From my FYP to industrial training and my first role</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a><a href="#reflection"><i>10</i><span><b>Reflections</b><small>What I learnt pitching at Google Malaysia</small></span><svg class="icon" aria-hidden="true"><use href="#ico-right"></use></svg></a></div>
 <div class="extras"><a href="#project">iRISE video &amp; slides</a><a href="#evidence">Gallery</a><a href="#certificates">Certificates</a><a href="#experience">Experience</a><a href="#job-ads">Job adverts</a><a href="#sources">References</a></div>
 </dialog>
-<script src="portfolio.js?v=se7"></script>
+<script src="portfolio.js?v=se8"></script>
 <script src="academic.js?v=se4"></script></body></html>
