@@ -35,9 +35,14 @@ const policy=[
   ['Cancellation refused','Mira is signed in, but the booking belongs to Aina. The service must check ownership before it changes a record.'],
   ['Cancellation allowed','Aina is signed in over HTTPS and owns this booking. The service can cancel this slot without accessing anyone’s wellness data.']
 ];
+function policyStep(actor,transport){
+  if(transport!=='secure')return 0;
+  if(actor==='guest')return 1;
+  return actor==='owner'?3:2;
+}
 function decide(){
   const actor=$('input[name=actor]:checked').value;
-  const index=$('input[name=transport]:checked').value==='plain'?0:actor==='guest'?1:actor==='other'?2:3;
+  const index=policyStep(actor,$('input[name=transport]:checked').value);
   $('.route').dataset.step=String(index);
   ['tls','session','match'].forEach((id,i)=>{
     const el=$('#'+id);
@@ -49,6 +54,38 @@ function decide(){
 }
 all('.experiment input').forEach(input=>input.onchange=decide);
 addEventListener('pageshow',decide);decide();
+// Independent expected labels for each combination of user and connection.
+function checkDecisions(){
+  const cases=[
+    ['owner','Aina · Owner','Cancellation allowed'],
+    ['other','Mira · Teammate','Cancellation refused'],
+    ['guest','Signed out','Sign-in required']
+  ];
+  const target=$('#check-results');
+  let passed=0;
+  target.replaceChildren();
+  for(const [role,label,overTLS] of cases){
+    const card=document.createElement('article');
+    const name=document.createElement('h3');
+    name.textContent=label;
+    card.append(name);
+    for(const [connection,scheme,expected] of [
+      ['secure','HTTPS',overTLS],['plain','HTTP','Connection refused']
+    ]){
+      const actual=policy[policyStep(role,connection)][0];
+      const result=document.createElement('p');
+      const kind=document.createElement('b');
+      kind.textContent=scheme+' · ';
+      result.append(kind,actual);
+      if(actual===expected)passed++;
+      else result.append(' (expected “'+expected+'”)');
+      card.append(result);
+    }
+    target.append(card);
+  }
+  $('#check-summary').textContent=passed+' of 6 decisions match the expected policy.';
+}
+checkDecisions();
 const quiz=[
  {title:'Mira is signed in over HTTPS. May she cancel Aina’s booking?',options:['Yes, she is a teammate','No, Aina owns it','Yes, the connection is secure'],correct:1,why:'The service has verified Mira’s identity. It still needs to check who owns this particular booking. The record must stay unchanged.',ref:'security',label:'Try the booking policy'},
  {title:'Aina owns the booking. Her phone can only reach the service over plain HTTP. What should the app do?',options:['Wait for HTTPS','Send her password first','Trust campus Wi-Fi'],correct:0,why:'The app should stop before sending credentials or a session token. A trusted location cannot protect an unencrypted request.',ref:'future',label:'Read about Zero Trust'},
@@ -118,18 +155,25 @@ const albumData={
   "I came here with Team Phantomic to pitch a way for students to find a court and someone to play with.",
   "50% 46%"
  ],
+ "google-pitch": [
+  "google-pitch",
+  "Google Hackathon · 21 October 2025",
+  "Pitching at Google Malaysia",
+  "I led Team Phantomic in the public university final of the Gemini No-Code Hackathon. The panel included the Country Director for Google for Education in Malaysia and Brunei. Presenting gave me confidence. The judges’ comments reminded me how much I could learn by listening.",
+  "60% 48%"
+ ],
  "phantomic": [
   "phantomic",
   "Google Hackathon",
   "Team Phantomic",
-  "I led the UniSZA team through proposal screening and the national final of the 2025 Gemini No-Code Hackathon. We finished in the national top ten.",
+  "I led the UniSZA team through proposal screening and the national final of the 2025 Gemini No-Code Hackathon. We were one of ten public university teams in the national final.",
   "49% 66%"
  ],
  "hackathon": [
   "hackathon",
   "Google Hackathon",
   "Receiving my certificate",
-  "I demonstrated the working app to a judging panel that included Google’s Director of Education. Explaining a booking to someone seeing the app for the first time changed how I present software.",
+  "Receiving my certificate at Google Malaysia after presenting Campus Sports Buddy with Team Phantomic. The idea grew out of a problem I knew from playing basketball.",
   "49% 71%"
  ],
  "dean-stage": [
@@ -381,6 +425,7 @@ milestones.forEach((a,i)=>{
 toggleAll.onclick=()=>{const open=toggleAll.getAttribute('aria-expanded')!=='true';milestones.forEach(m=>setMonth(m,open))};
 function route(){
  let hash=location.hash.slice(1);
+ if(hash==='policy-checks')$('#policy-checks').open=true;
  const month=milestones.find(a=>a.id===hash);
  if(month){setMonth(month,true);month.scrollIntoView({block:'start'})}
  if(hash==='certificates'){filterAlbum(7);$('#evidence').scrollIntoView()}
@@ -391,14 +436,14 @@ all('a[href="#certificates"]').forEach(a=>a.onclick=ev=>{
  ev.preventDefault();if(guide.open)guide.close();history.pushState(null,'','#certificates');route();
 });
 window.addEventListener('hashchange',route);route();
-const compare=$('.compare');
+const compare=$('#careers .compare'),policyDetails=$('#policy-checks');
 let printState;
 $('#print').onclick=()=>window.print();
 window.addEventListener('beforeprint',()=>{
- printState={compare:compare.open,months:milestones.map(m=>m.classList.contains('selected'))};compare.open=true;milestones.forEach(a=>setMonth(a,true));
+ printState={compare:compare.open,policyOpen:policyDetails.open,months:milestones.map(m=>m.classList.contains('selected'))};compare.open=true;policyDetails.open=true;milestones.forEach(a=>setMonth(a,true));
 });
 window.addEventListener('afterprint',()=>{
- if(!printState)return;compare.open=printState.compare;milestones.forEach((a,i)=>setMonth(a,printState.months[i]));
+ if(!printState)return;compare.open=printState.compare;policyDetails.open=printState.policyOpen;milestones.forEach((a,i)=>setMonth(a,printState.months[i]));
 });
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 if(!reduced.matches){

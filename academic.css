@@ -227,3 +227,35 @@
  #reflection .reflection-question{font-size:14pt!important;max-width:none}
  .lab-title{padding:8pt 0;margin:8pt 0}
 }
+
+/* The pitch is a landscape photo. Keep the speakers and judges in frame. */
+#reflection .reflection-photo{aspect-ratio:1080/716}
+#reflection .reflection-photo img{object-position:center}
+.journal #r1 + p{margin-top:1em}
+#highlights .t1 img{position:absolute;inset:0;width:100%;height:calc(100% - 88px);object-position:62% 48%}
+#highlights .t1{background:#0c0d22}
+#highlights .t1 .tile-copy{background:linear-gradient(transparent,#0c0d22 59%)}
+#highlights .t1 .tile-copy strong{font-size:clamp(1.4rem,2.1vw,2.1rem)}
+#policy-checks{scroll-margin-top:22px}
+#policy-checks>p{max-width:82ch}
+#check-results{padding:24px 0 16px}
+#check-results h3{font-size:1.04em;margin-bottom:10px}
+#check-results p{font-size:.97rem}
+#check-results b{color:var(--accent)}
+.check-summary{color:var(--gold);font-size:.96rem;font-weight:700;margin-bottom:20px}
+#skills .gap-key{margin:-12px 0 25px;max-width:88ch}
+#skills .gap-key b{color:var(--gold)}
+@media(max-width:760px){
+ #skills .gap-key{margin:0 0 20px}
+ #highlights .t1 img{height:calc(100% - 68px);object-position:50% 44%}
+ #highlights .t1 .tile-copy strong{font-size:clamp(1.13rem,5vw,1.64rem)}
+ #highlights .t1 .tile-copy span{margin-top:5px}
+}
+@media screen and (max-height:940px),screen and (max-width:1120px){
+ .plan-layout>div:first-child,.reflection-intro{position:static}
+}
+@media print{
+ #policy-checks[open]{break-inside:avoid}
+ #policy-checks h3{margin-top:0}
+ #reflection .reflection-photo{aspect-ratio:auto}
+}
