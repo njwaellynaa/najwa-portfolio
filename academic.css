@@ -252,7 +252,7 @@
  #highlights .t1 .tile-copy span{margin-top:5px}
 }
 @media screen and (max-height:940px),screen and (max-width:1120px){
- .reflection-intro{position:static}
+ .plan-layout>div:first-child,.reflection-intro{position:static}
 }
 @media print{
  #policy-checks[open]{break-inside:avoid}
@@ -290,58 +290,24 @@
  #album .landscape .tile:hover img{transform:none}
 }
 
-/* Keep career goals and their evidence visible together at every size. */
-.plan-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,.33fr);gap:clamp(30px,6vw,96px);align-items:center;margin-bottom:34px}
-.plan-intro>p:first-child{font-size:1.08rem;max-width:76ch}
-.plan-intro .plan-target{margin:0;border-left:2px solid var(--gold);padding-left:21px;line-height:1.5;color:var(--body);font-size:.95rem}
-.plan-target b{display:block;color:var(--gold);font:400 2.1rem/1.25 var(--serif);letter-spacing:-.035em;margin-top:3px}
-.career-plan{border-spacing:0;margin:0}
-.career-plan tbody th{font-size:1.03rem;line-height:1.4;color:var(--ink);letter-spacing:-.012em}
-.career-plan tbody tr{scroll-margin-top:58px}
-.career-plan tbody tr:target{background:#c8a5ff12;box-shadow:inset 3px 0 0 var(--gold)}
-.career-plan tbody tr:target th{color:var(--gold)}
-.career-plan td:last-child{color:var(--gold);font-size:.92rem;font-weight:bold}
-.career-plan td:last-child small{display:inline-block;font-size:.84rem;color:var(--body);font-weight:400;line-height:1.4;margin-top:4px}
-.plan-review{font-size:.98rem;max-width:89ch;margin:28px 0 0;border-left:2px solid var(--gold);padding-left:18px}
-.plan-review b{display:block;color:var(--gold);margin-bottom:3px}
-@media screen and (min-width:761px){
- .career-plan{table-layout:fixed}
- .career-plan thead th{position:sticky;top:var(--header);z-index:2;background:var(--surface);color:var(--accent);font-size:.94rem;box-shadow:inset 0 -1px 0 var(--rule)}
- .career-plan tr>*{padding:18px clamp(12px,1.5vw,22px);overflow-wrap:anywhere}
- .career-plan thead th:first-child{width:20%}
- .career-plan thead th:nth-child(2){width:38%}
- .career-plan thead th:nth-child(3){width:27%}
- .career-plan thead th:last-child{width:15%}
- .career-plan td{font-size:1rem;line-height:1.56}
-}
-@media screen and (min-width:761px) and (max-width:1000px){
- .career-plan tr>*{padding:16px 10px}
- .career-plan td,.career-plan tbody th,.career-plan thead th{font-size:.94rem}
- .career-plan td:last-child{font-size:.87rem}
- .career-plan thead th:nth-child(2){width:36%}
- .career-plan thead th:last-child{width:17%}
-}
+/* Career timeline uses the original two-column layout and gold progress dots. */
+#plan .plan-layout>*{min-width:0}
+#plan .month-head{display:block;min-height:44px}
+#plan .month-head .eyeline{display:block}
+#plan .month-title{display:block;line-height:1.35;text-wrap:pretty}
+#plan .goal{overflow-wrap:anywhere}
+#plan .month-head:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:4px}
+#plan #allmonths{min-height:42px}
+#plan .timeline article:last-child{padding-bottom:0}
 @media screen and (max-width:760px){
  #plan .kicker{line-height:1.45}
- .plan-intro{display:block;margin-bottom:23px}
- .plan-intro .plan-target{margin-top:18px;padding-left:13px}
- .plan-target b{font-size:1.55rem}
- .career-plan tbody tr{padding:23px 0;scroll-margin-top:14px}
- .career-plan tbody tr:target{padding-inline:14px}
- .career-plan tbody th{font-size:1.16rem;width:100%}
- .career-plan td{font-size:1rem;margin-top:12px}
- .career-plan td::before{display:block;color:var(--accent);font-size:.88rem;margin:0 0 2px}
- .career-plan td:last-child::before{display:inline-block;margin-right:10px}
- .career-plan tbody tr:last-child{border-bottom:1px solid var(--rule)}
+ #plan .month-head .eyeline{letter-spacing:.105em}
+ #plan .timeline{margin-left:7px}
+ #plan .goal{font-size:1rem;line-height:1.65}
 }
 @media print{
- #plan .plan-intro{display:block;margin:0}
- #plan .plan-target{border:0;padding:0}
- #plan .plan-target b{display:inline;font:inherit;font-weight:bold}
- #plan .career-plan thead{display:table-header-group!important}
- #plan .career-plan th,#plan .career-plan td{font-size:9pt!important;line-height:1.29!important;padding:5pt 5pt 5pt 0}
- #plan .career-plan thead th:first-child{width:19%}
- #plan .career-plan thead th:nth-child(2){width:37%}
- #plan .career-plan thead th:nth-child(3){width:28%}
- #plan .plan-review{margin-top:10pt}
+ #plan .timeline article{break-inside:avoid}
+ #plan .month-head{min-height:0;padding:0}
+ #plan .month-head .eyeline{margin-bottom:2pt}
+ #plan .goal{margin-top:4pt;padding:0}
 }

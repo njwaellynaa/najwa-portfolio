@@ -433,19 +433,66 @@ film.addEventListener('error',()=>{
  play.hidden=true;
  const a=document.createElement('a');a.href=film.src;a.textContent='Open the presentation video';a.id='fallback';a.className='btn solid';a.target='_blank';a.rel='noopener';$('#stage').append(a);
 });
-// Keep bookmarks to the former monthly plan working after the move to career goals.
+// The full plan is readable before enhancement and in print.
+const milestones=all('#months article');
+const toggleAll=$('#allmonths');
 const planBookmarks=new Map([
  ['january','security-foundations'],['february','privacy-review'],['march','access-testing'],
  ['april','security-community'],['may','security-community'],['june','publish-case-study']
 ]);
+function syncPlanControl(){
+ const full=milestones.every(step=>step.classList.contains('selected'));
+ toggleAll.setAttribute('aria-expanded',String(full));
+ toggleAll.querySelector('span').textContent=full?'Collapse all goals':'Expand all goals';
+}
+function setStep(step,open){
+ step.querySelector('.month-head').setAttribute('aria-expanded',String(open));
+ step.querySelector('.goal').hidden=!open;
+ step.classList.toggle('selected',open);
+}
+function openLinkedStep(id){
+ const step=milestones.find(item=>item.id===id);
+ if(!step)return;
+ setStep(step,true);
+ syncPlanControl();
+ return step;
+}
+const initialStep=milestones.find(item=>item.id===(planBookmarks.get(location.hash.slice(1))||location.hash.slice(1)))||milestones[0];
+milestones.forEach(step=>{
+ const heading=step.querySelector('h3'),panel=step.querySelector('.goal');
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='month-head';
+ panel.id=step.id+'-goal';
+ button.setAttribute('aria-controls',panel.id);
+ button.append(...heading.childNodes);
+ heading.append(button);
+ setStep(step,step===initialStep);
+ button.addEventListener('click',()=>{
+   setStep(step,panel.hidden);
+   syncPlanControl();
+ });
+});
+toggleAll.hidden=false;
+syncPlanControl();
+toggleAll.addEventListener('click',()=>{
+ const open=toggleAll.getAttribute('aria-expanded')!=='true';
+ milestones.forEach(step=>setStep(step,open));
+ syncPlanControl();
+});
+// The same link can be followed again after manually closing its goal.
+all('a.month').forEach(link=>link.addEventListener('click',event=>{
+ if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)openLinkedStep(link.hash.slice(1));
+}));
 function route(){
  let hash=location.hash.slice(1);
  if(hash==='policy-checks')$('#policy-checks').open=true;
  if(planBookmarks.has(hash)){
    hash=planBookmarks.get(hash);
    history.replaceState(null,'','#'+hash);
-   document.getElementById(hash).scrollIntoView({block:'start'});
  }
+ const linkedStep=openLinkedStep(hash);
+ if(linkedStep)linkedStep.scrollIntoView({block:'start'});
  const category=groupButtons.find(button=>button.id && button.id===hash);
  if(category){filterAlbum(category.dataset.set);$('#evidence').scrollIntoView({block:'start'})}
 }
@@ -457,10 +504,19 @@ const compare=$('#careers .compare'),policyDetails=$('#policy-checks');
 let printState;
 $('#print').onclick=()=>window.print();
 window.addEventListener('beforeprint',()=>{
- printState={compare:compare.open,policyOpen:policyDetails.open};compare.open=true;policyDetails.open=true;
+ if(printState)return;
+ printState={compare:compare.open,policyOpen:policyDetails.open,
+   openGoals:milestones.map(step=>step.classList.contains('selected'))};
+ compare.open=true;policyDetails.open=true;
+ milestones.forEach(step=>setStep(step,true));
+ syncPlanControl();
 });
 window.addEventListener('afterprint',()=>{
- if(!printState)return;compare.open=printState.compare;policyDetails.open=printState.policyOpen;
+ if(!printState)return;
+ compare.open=printState.compare;policyDetails.open=printState.policyOpen;
+ milestones.forEach((step,i)=>setStep(step,printState.openGoals[i]));
+ syncPlanControl();
+ printState=null;
 });
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 if(!reduced.matches){
